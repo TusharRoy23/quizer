@@ -10,6 +10,7 @@ import { AgenticNextStep, AgenticRole } from "@/utils/enum";
 import { useDispatch } from "react-redux";
 import { setSearchEnable } from "@/store/reducers/searchSlice";
 import FullScreenLoader from "../common/FullScreenLoader";
+import { setQuizRequest } from "@/store/reducers/quizSlice";
 
 export default function AgenticQuizGeneration({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
     const [isStreaming, setIsStreaming] = useState(false);
@@ -119,7 +120,8 @@ export default function AgenticQuizGeneration({ isOpen, onClose }: { isOpen: boo
                     department: data.content.department,
                     topics: data.content.topics,
                     timer: data.content.timer,
-                    question_count: data.content.question_count
+                    question_count: data.content.question_count,
+                    assessment_type: data.content.assessment_type,
                 } as QuizRequest);
             } else {
                 if (typeof data.content === "string") {
@@ -154,8 +156,14 @@ export default function AgenticQuizGeneration({ isOpen, onClose }: { isOpen: boo
         try {
             const quizUuid = await QuizService.generateQuiz(payload);
             if (quizUuid) {
+                console.log('generateQuiz payload: ', payload);
+                //? Save quizRequest payload for "Test Again" feature
+                dispatch(setQuizRequest(payload));
                 onModalClose();
-                window.location.href = `/quiz/${quizUuid}`;
+
+                setTimeout(() => {
+                    window.location.href = `/quiz/${quizUuid}`;
+                }, 0);
             }
         } catch (error) {
             if (error instanceof Error) {

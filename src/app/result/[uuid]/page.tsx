@@ -7,11 +7,20 @@ import { QuizResult } from "@/utils/types";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 import { File } from "@/icons";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/store";
+import { useState } from "react";
+import { setSearchEnable } from "@/store/reducers/searchSlice";
+import { setQuizRequest } from "@/store/reducers/quizSlice";
+import FullScreenLoader from "@/components/common/FullScreenLoader";
 
 export default function ResultPage() {
     const router = useRouter();
     const params = useParams();
+    const dispatch = useDispatch();
     const uuid = params?.uuid as string || "";
+    const quizRequest = useSelector((state: RootState) => state.quizRequest);
+    const [isGenerating, setIsGenerating] = useState(false);
 
     const { data: result, isError, error } = useQuery<QuizResult>({
         queryKey: ["quizResult", uuid],
@@ -19,6 +28,40 @@ export default function ResultPage() {
         enabled: !!uuid,
         retry: false
     });
+
+    const generateQuiz = async () => {
+        if (!quizRequest || quizRequest.topics?.length === 0) {
+            router.push("/");
+            return;
+        }
+        const payload = {
+            department: quizRequest.department,
+            topics: quizRequest.topics,
+            difficulty: quizRequest.difficulty,
+            question_count: quizRequest.question_count,
+            timer: quizRequest.timer,
+            assessment_type: quizRequest.assessment_type
+        };
+        console.log("payload asses: ", payload);
+        setIsGenerating(true);
+        dispatch(setSearchEnable(false));
+        try {
+            const quizUuid = await QuizService.generateQuiz(payload);
+            if (quizUuid) {
+                // onModalClose();
+                //? Save quizRequest payload for "Test Again" feature
+                dispatch(setQuizRequest(payload));
+                window.location.href = `/quiz/${quizUuid}`;
+            }
+        } catch (error) {
+            if (error instanceof Error) {
+                // Need Proper error validation
+            }
+        } finally {
+            setIsGenerating(false);
+            setSearchEnable(true);
+        }
+    }
 
     if (isError) {
         return (
@@ -86,7 +129,7 @@ export default function ResultPage() {
                             size="sm"
                             variant="primary"
                             endIcon={<CheckCircle />}
-                            onClick={() => router.push("/")}
+                            onClick={generateQuiz}
                         >
                             Test Again
                         </Button>
@@ -101,6 +144,8 @@ export default function ResultPage() {
                     </div>
                 </div>
             )}
+            {/* Fullscreen Loader */}
+            <FullScreenLoader isGenerating={isGenerating} />
         </>
     );
 }

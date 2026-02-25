@@ -51,12 +51,18 @@ export interface UserInfo {
     uuid?: string;
 }
 
+export enum AssessmentType {
+    GENERAL_INTELLIGENCE = 'GENERAL_INTELLIGENCE',
+    KNOWLEDGE_ASSESSMENT = 'KNOWLEDGE_ASSESSMENT',
+}
+
 export interface QuizRequest {
     department: string | undefined;
     topics: string[];
     difficulty?: string | undefined;
     question_count?: number | undefined;
     timer?: number;
+    assessment_type?: AssessmentType;
 }
 
 export interface QuizResult {

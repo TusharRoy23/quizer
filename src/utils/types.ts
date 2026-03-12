@@ -67,7 +67,7 @@ export interface QuizRequest {
 
 export interface QuizResult {
     uuid: string;
-    department: Department;
+    department?: Department;
     timer: number;
     difficulty: string;
     question_count: number;

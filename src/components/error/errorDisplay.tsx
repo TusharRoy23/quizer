@@ -2,7 +2,7 @@
 "use client";
 
 import Button from "@/components/ui/button/Button";
-import Alert from "@/icons/alert.svg";
+import { Alert } from "@/icons";
 
 export default function ErrorDisplay({
     title = "Error",

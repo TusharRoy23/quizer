@@ -92,7 +92,7 @@ export default function GeneratedPage() {
                 )}
 
                 {/* Data Cards - 3 columns */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6" data-testid="desktop-card-grid">
                     {allLogs?.map((log) => (
                         <div key={log.uuid} className="rounded-xl border border-gray-200 dark:border-gray-700 p-5 bg-white dark:bg-white/[0.03] hover:shadow-md transition-shadow fade-in group">
                             {/* Header with Date and Difficulty */}
@@ -220,7 +220,7 @@ export default function GeneratedPage() {
                 )}
 
                 {/* Data Cards - 2 columns per row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" data-testid="mobile-card-grid">
                     {allLogs?.map((log) => (
                         <div key={log.uuid} className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-white/[0.03] hover:shadow-md transition-shadow fade-in">
                             {/* Header with Date and Difficulty */}

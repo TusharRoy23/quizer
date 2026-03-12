@@ -4,7 +4,7 @@ import { createSlice } from "@reduxjs/toolkit";
 interface AuthState {
     isAuthenticated: boolean;
     isLoading?: boolean;
-    user: UserInfo | undefined; // Replace 'any' with a more specific type if available
+    user?: UserInfo | undefined; // Replace 'any' with a more specific type if available
 }
 
 const authState: AuthState = {

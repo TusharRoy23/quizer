@@ -8,7 +8,7 @@ import ErrorDisplay from "@/components/error/errorDisplay";
 import QuestionSkeleton from "@/components/common/QuestionSkeleton";
 import NavigationSkeleton from "@/components/common/NavigationSkeleton";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SearchIcon from "../Icon/SearchIcon";
 import { useDispatch } from "react-redux";
 import { setStep } from "@/store/reducers/stepSlice";

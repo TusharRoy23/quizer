@@ -7,9 +7,10 @@
     "build": "next build",
     "build:production": "NEXT_PUBLIC_ENV=production next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "npx eslint .",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "prepare": "husky"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.6.1",
@@ -46,6 +47,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9.39.1",
     "eslint-config-next": "^15.5.4",
+    "husky": "^9.1.7",
     "jest": "^30.3.0",
     "jest-environment-jsdom": "^30.3.0",
     "tailwindcss": "^4",

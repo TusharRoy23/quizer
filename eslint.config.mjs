@@ -14,12 +14,13 @@ const eslintConfig = defineConfig([
     },
   },
   globalIgnores([
-    // Default ignores of eslint-config-next:
     '.next/**',
     'out/**',
     'build/**',
     'next-env.d.ts',
     'next.config.ts',
+    'e2e',
+    'coverage'
   ]),
 ])
 

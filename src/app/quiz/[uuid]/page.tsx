@@ -9,7 +9,7 @@ import { persistor } from "@/store";
 import { ClientDBService } from "@/services/clientDBService";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import QuizSkeleton from "@/components/common/QuizSkeleton";
 import { useDispatch } from "react-redux";

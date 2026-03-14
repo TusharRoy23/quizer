@@ -8,6 +8,8 @@
     "build:production": "NEXT_PUBLIC_ENV=production next build",
     "start": "next start",
     "lint": "npx eslint .",
+    "format": "npx prettier --write .",
+    "format:check": "npx prettier --check \"{app,components,lib,src}/**/*.{ts,tsx,js,jsx}\"",
     "test": "jest",
     "test:watch": "jest --watch",
     "prepare": "husky"
@@ -47,6 +49,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9.39.1",
     "eslint-config-next": "^15.5.4",
+    "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "jest": "^30.3.0",
     "jest-environment-jsdom": "^30.3.0",

@@ -1,3 +1,3 @@
-const svgMock = "svg-mock";
+const svgMock = 'svg-mock';
 
 export default svgMock;

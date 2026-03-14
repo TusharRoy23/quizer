@@ -3,173 +3,169 @@
 /* @custom-variant dark (&:is(.dark *)); */
 
 @theme {
-    --font-*: initial;
-    --font-outfit: Outfit, sans-serif;
+   --font-*: initial;
+   --font-outfit: Outfit, sans-serif;
 
-    --color-current: currentColor;
-    --color-transparent: transparent;
-    --color-white: #ffffff;
-    --color-black: #101828;
+   --color-current: currentColor;
+   --color-transparent: transparent;
+   --color-white: #ffffff;
+   --color-black: #101828;
 
-    --color-brand-25: #f2f7ff;
-    --color-brand-50: #ecf3ff;
-    --color-brand-100: #dde9ff;
-    --color-brand-200: #c2d6ff;
-    --color-brand-300: #9cb9ff;
-    --color-brand-400: #7592ff;
-    --color-brand-500: #465fff;
-    --color-brand-600: #3641f5;
-    --color-brand-700: #2a31d8;
-    --color-brand-800: #252dae;
-    --color-brand-900: #262e89;
-    --color-brand-950: #161950;
+   --color-brand-25: #f2f7ff;
+   --color-brand-50: #ecf3ff;
+   --color-brand-100: #dde9ff;
+   --color-brand-200: #c2d6ff;
+   --color-brand-300: #9cb9ff;
+   --color-brand-400: #7592ff;
+   --color-brand-500: #465fff;
+   --color-brand-600: #3641f5;
+   --color-brand-700: #2a31d8;
+   --color-brand-800: #252dae;
+   --color-brand-900: #262e89;
+   --color-brand-950: #161950;
 }
 
 @layer base {
+   *,
+   ::after,
+   ::before,
+   ::backdrop,
+   ::file-selector-button {
+      border-color: var(--color-gray-200, currentColor);
+   }
 
-    *,
-    ::after,
-    ::before,
-    ::backdrop,
-    ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
-    }
+   button:not(:disabled),
+   [role='button']:not(:disabled) {
+      cursor: pointer;
+   }
 
-    button:not(:disabled),
-    [role="button"]:not(:disabled) {
-        cursor: pointer;
-    }
-
-    body {
-        @apply relative font-normal font-outfit z-1 bg-black;
-    }
+   body {
+      @apply relative font-normal font-outfit z-1 bg-black;
+   }
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
+   from {
+      opacity: 0;
+   }
 
-    to {
-        opacity: 1;
-    }
+   to {
+      opacity: 1;
+   }
 }
 
 .fade-in {
-    animation: fadeIn 0.3s ease-in;
+   animation: fadeIn 0.3s ease-in;
 }
 
 @keyframes animated-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
+   from {
+      opacity: 0;
+      transform: translateY(10px);
+   }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
 }
 
 .animate-fade-in {
-    animation: animated-fade-in 0.3s ease-out;
+   animation: animated-fade-in 0.3s ease-out;
 }
 
 /* Neon Glow Effects */
 @keyframes neon-glow {
+   0%,
+   100% {
+      box-shadow:
+         0 0 5px rgba(59, 130, 246, 0.7),
+         0 0 10px rgba(59, 130, 246, 0.5),
+         0 0 15px rgba(59, 130, 246, 0.3),
+         0 0 20px rgba(59, 130, 246, 0.2);
+   }
 
-    0%,
-    100% {
-        box-shadow:
-            0 0 5px rgba(59, 130, 246, 0.7),
-            0 0 10px rgba(59, 130, 246, 0.5),
-            0 0 15px rgba(59, 130, 246, 0.3),
-            0 0 20px rgba(59, 130, 246, 0.2);
-    }
-
-    50% {
-        box-shadow:
-            0 0 10px rgba(59, 130, 246, 0.8),
-            0 0 20px rgba(59, 130, 246, 0.6),
-            0 0 30px rgba(59, 130, 246, 0.4),
-            0 0 40px rgba(59, 130, 246, 0.3);
-    }
+   50% {
+      box-shadow:
+         0 0 10px rgba(59, 130, 246, 0.8),
+         0 0 20px rgba(59, 130, 246, 0.6),
+         0 0 30px rgba(59, 130, 246, 0.4),
+         0 0 40px rgba(59, 130, 246, 0.3);
+   }
 }
 
 @keyframes neon-border-glow {
+   0%,
+   100% {
+      box-shadow:
+         0 0 5px rgba(59, 130, 246, 0.5),
+         0 0 10px rgba(59, 130, 246, 0.3),
+         inset 0 0 5px rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+   }
 
-    0%,
-    100% {
-        box-shadow:
-            0 0 5px rgba(59, 130, 246, 0.5),
-            0 0 10px rgba(59, 130, 246, 0.3),
-            inset 0 0 5px rgba(59, 130, 246, 0.2);
-        border: 1px solid rgba(59, 130, 246, 0.3);
-    }
-
-    50% {
-        box-shadow:
-            0 0 10px rgba(59, 130, 246, 0.7),
-            0 0 20px rgba(59, 130, 246, 0.4),
-            inset 0 0 10px rgba(59, 130, 246, 0.3);
-        border: 1px solid rgba(59, 130, 246, 0.5);
-    }
+   50% {
+      box-shadow:
+         0 0 10px rgba(59, 130, 246, 0.7),
+         0 0 20px rgba(59, 130, 246, 0.4),
+         inset 0 0 10px rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+   }
 }
 
 @keyframes text-glow {
+   0%,
+   100% {
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+   }
 
-    0%,
-    100% {
-        text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
-    }
-
-    50% {
-        text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
-    }
+   50% {
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+   }
 }
 
 /* Utility classes */
 .neon-glow {
-    animation: neon-glow 2s ease-in-out infinite;
+   animation: neon-glow 2s ease-in-out infinite;
 }
 
 .neon-border-glow {
-    animation: neon-border-glow 3s ease-in-out infinite;
+   animation: neon-border-glow 3s ease-in-out infinite;
 }
 
 .neon-text-glow {
-    animation: text-glow 2s ease-in-out infinite alternate;
+   animation: text-glow 2s ease-in-out infinite alternate;
 }
 
 /* Dark theme adjustments for better neon effect */
 .dark-neon-bg {
-    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+   background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
 }
 
 /* Smooth transitions */
 .neon-transition {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes modal-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
+   from {
+      opacity: 0;
+      transform: translateY(10px);
+   }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
 }
 
 .animate-modal-fade-in {
-    animation: modal-fade-in 0.3s ease-out;
+   animation: modal-fade-in 0.3s ease-out;
 }
 
 .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   overflow: hidden;
 }

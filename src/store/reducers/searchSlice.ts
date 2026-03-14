@@ -1,17 +1,17 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 const initialState = {
-    isEnabled: false,
-}
+   isEnabled: false,
+};
 
 export const searchSlice = createSlice({
-    name: "search",
-    initialState,
-    reducers: {
-        setSearchEnable(state, action: PayloadAction<boolean>) {
-            state.isEnabled = action.payload;
-        }
-    },
+   name: 'search',
+   initialState,
+   reducers: {
+      setSearchEnable(state, action: PayloadAction<boolean>) {
+         state.isEnabled = action.payload;
+      },
+   },
 });
 
 export const { setSearchEnable } = searchSlice.actions;

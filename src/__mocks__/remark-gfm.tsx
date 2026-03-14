@@ -1,2 +1,2 @@
-const remarkGfm = () => { };
+const remarkGfm = () => {};
 export default remarkGfm;

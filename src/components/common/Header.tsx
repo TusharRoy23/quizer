@@ -62,22 +62,23 @@ export default function Header() {
         }
     }, [isError, dispatch]);
 
-    // Single useEffect to handle auth data updates
     useEffect(() => {
+        if (isLoading) {
+            dispatch(setLoading({ isLoading: true }));
+            return; // still loading, wait
+        }
+
+        // isLoading is false - query has settled (success or error)
         if (authData) {
             dispatch(setAuthentication(authData));
-            dispatch(setLoading({ isLoading: false }));
             if (authData.authenticated && authData.expiredAt) {
                 localStorage.setItem("accessTokenExpiry", authData.expiredAt.toString());
             }
         }
-    }, [authData, dispatch]);
 
-    useEffect(() => {
-        if (isLoading) {
-            dispatch(setLoading({ isLoading: true }));
-        }
-    }, [isLoading, dispatch]);
+        dispatch(setLoading({ isLoading: false }));
+
+    }, [isLoading, authData, dispatch]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {

@@ -92,7 +92,7 @@ export default function Home() {
               <Summary onPreviousStep={() => stepHandler(STEPS.Timer)} />
             )}
 
-            {isAuthenticated && String(step) === STEPS.Intro && (hasParticipatedInQuiz || true) && (
+            {isAuthenticated && String(step) === STEPS.Intro && (
               <motion.div
                 key={'quiz-action-buttons'}
                 initial={{ opacity: 0, y: 15 }}
